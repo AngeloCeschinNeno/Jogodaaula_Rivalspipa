@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Rivals Pipas - Edição Clássica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <canvas id="c"></canvas>
+
+        <!-- HUD E CONTROLES NA TELA DURANTE A PARTIDA -->
+        <div id="gameHud" class="hidden">
+            <div class="top-bar">
+                <div class="hud-pill">
+                    <span id="sc">Pontos: 0</span>
+                    <span id="lv">Fase 1</span>
+                    <span id="en">Rivais: 0</span>
+                    <span id="distHud" style="color:#ffd60a">Dist: 32m</span>
+                    <span id="windHud" style="color:#90e0ef">💨 Calmo</span>
+                </div>
+                <div class="top-actions">
+                    <button class="btn-menu-mini" id="btnSoundHud" title="Alternar som">🔊</button>
+                    <button class="btn-menu-mini" id="btnPause" title="Pausar (Esc)">⏸ Pausa</button>
+                </div>
+            </div>
+
+            <!-- Direcional Analógico na Tela -->
+            <div class="joy-zone" id="joyZone">
+                <div class="joy-knob" id="joyKnob"></div>
+                <div class="joy-label">GIRAR BICO</div>
+            </div>
+
+            <!-- Botões Simples na Tela -->
+            <div class="action-pad">
+                <div class="action-row">
+                    <button class="act-btn btn-cerol" id="cb"><span>🔥</span>CEROL<kbd>A</kbd></button>
+                    <button class="act-btn btn-dibicar" id="bd"><span>⚡</span>DIBICAR<kbd>D</kbd></button>
+                </div>
+                <div class="action-row">
+                    <button class="act-btn btn-descarregar" id="bq"><span>⬆️</span>SOLTAR<kbd>S</kbd></button>
+                    <button class="act-btn btn-puxar" id="bp"><span>⬇️</span>PUXAR<kbd>W</kbd></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DE PAUSA / FIM DE FASE / GAME OVER -->
+        <div id="gameModal" class="screen hidden">
+            <div class="modal-card">
+                <div class="modal-badge hidden" id="modalBadge">🏆 NOVO RECORDE!</div>
+                <h2 id="modalTitle">Pausa</h2>
+                <p id="modalSub">Respira e volta pro céu!</p>
+                <div class="modal-stats" id="modalStats"></div>
+                <div class="modal-btns">
+                    <button class="btn-main btn-play" id="btnModalPrimary">▶ Continuar</button>
+                    <button class="btn-main btn-col hidden" id="btnModalSecondary">🔄 Reiniciar</button>
+                    <button class="btn-main btn-sky" id="btnModalHome">🏠 Menu Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA INICIAL -->
+        <div id="homeScreen" class="screen">
+            <div class="logo-box">
+                <h1 class="logo-title">RIVALS PIPAS</h1>
+                <div class="logo-sub">EDIÇÃO CLÁSSICA</div>
+            </div>
+
+            <div class="stats-bar" id="homeStats">
+                <span>🏆 Recorde: <b id="statBest">0</b></span>
+                <span>🪁 Cortadas: <b id="statCuts">0</b></span>
+                <span>⭐ Melhor Fase: <b id="statLv">1</b></span>
+            </div>
+
+            <div class="equip-preview">
+                <canvas id="homePreview" width="76" height="76"
+                    style="width:76px;height:76px;border-radius:12px;background:rgba(0,114,229,.45)"></canvas>
+                <div class="equip-info">
+                    <div>Pipa: <b id="prevKiteName">Bulldog Azul</b></div>
+                    <div>Linha: <b id="prevLineName">Linha Branca Pura</b></div>
+                    <div style="font-size:11px;opacity:.85;margin-top:2px">PC: Mouse mira | W Puxar | S Soltar | D
+                        Dibicar | A Cerol | Esc Pausa</div>
+                </div>
+            </div>
+
+            <div class="menu-btns">
+                <button class="btn-main btn-play" id="btnStart">▶ JOGAR AGORA</button>
+                <button class="btn-main btn-col" id="btnOpenCol">🎒 COLEÇÃO (PIPAS E LINHAS)</button>
+                <div class="menu-row">
+                    <button class="btn-main btn-sky" id="bsHome">☀️ Cenário: Dia</button>
+                    <button class="btn-main btn-sky btn-sound-home" id="btnSoundHome" title="Som">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA DE COLEÇÃO -->
+        <div id="colScreen" class="screen hidden">
+            <div class="col-header">
+                <h2>🎒 Minha Coleção</h2>
+                <button class="btn-back" id="btnCloseCol">✔ Pronto</button>
+            </div>
+            <div class="tabs">
+                <button class="tab active" id="tabPipas">🪁 Pipas (8)</button>
+                <button class="tab" id="tabLinhas">🧵 Linhas (6)</button>
+            </div>
+            <div class="grid" id="colGrid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
