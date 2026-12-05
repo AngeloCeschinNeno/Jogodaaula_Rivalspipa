@@ -324,15 +324,33 @@ function addFloatText(x, y, text, color = '#ffd60a', size = 12) {
     floatTexts.push({ x, y, vy: -.55, text, color, size, life: 58, maxLife: 58 });
 }
 
-function init(level, score) {
-    const isBossLevel = level % 3 === 0;
-    const n = Math.min(level + 1, 6);
+function createEnemy(level, index, count, isBoss = false, rising = false) {
+    const ty = TY[index % TY.length];
+    const baseHp = (42 + level * 6) * ty.hp * (isBoss ? 1.75 : 1);
+    const des = EN_DESIGNS[(index + level) % EN_DESIGNS.length];
+    const ex = count === 1 ? W / 2 : 64 + (W - 128) * (index / (count - 1));
+    const ey = rising ? SY - 20 : SY - 46 - (index % 2) * 38;
+    return {
+        ax: ex, x: ex, y: ey, vx: 0, vy: 0,
+        hx: ex, hy: 45 + Math.random() * 60,
+        z: .25 + Math.random() * .55, hz: .18 + Math.random() * .72,
+        des, ty, isBoss, hp: baseHp, mhp: baseHp,
+        st: 0, atk: 0, nt: 45 + Math.random() * 85,
+        sp: 0, ang: 0, fy: 0, lp: 0, la: 0, mv: 0, cx: 0, cy: 0,
+        clash: 0, hintCd: 0, spawnIn: rising ? 60 : 0,
+        tail: makeTail(isBoss ? 28 : 22, ex, ey + 18)
+    };
+}
+
+function init(level, score, infinite = false) {
+    const isBossLevel = !infinite && level % 3 === 0;
+    const n = infinite ? 4 : Math.min(level + 1, 6); // Quatro rivais + a pipa do jogador: cinco no total.
     sparks = []; floatTexts = []; lastUi = {}; modalShown = false; paused = false;
     ui.modal.classList.add('hidden');
     windLines = Array.from({ length: 12 }, () => ({ x: Math.random() * W, y: 20 + Math.random() * (SY - 30), l: 18 + Math.random() * 28, a: Math.random() }));
     const mod = PIPAS[PMI];
     g = {
-        level, score, stageStartScore: score, over: 0, overTimer: 0, clearWait: 0, t: 0, wind: 0, gust: 0, shake: 0,
+        level, score, stageStartScore: score, infinite, pendingSpawns: [], pauseAt: null, over: 0, overTimer: 0, clearWait: 0, t: 0, wind: 0, gust: 0, shake: 0,
         combo: 0, comboTimer: 0, maxCombo: 0, cutsThisStage: 0, aparosThisStage: 0, newRecord: false,
         birds: Array.from({ length: 3 }, (_, i) => ({ x: 100 + i * 180, y: 45 + i * 22, vx: .55 + Math.random() * .35, ph: i * 2 })),
         p: {
@@ -346,21 +364,7 @@ function init(level, score) {
     };
     for (let i = 0; i < n; i++) {
         const isBoss = isBossLevel && i === n - 1;
-        const ty = TY[i % TY.length];
-        const baseHp = (42 + level * 6) * ty.hp * (isBoss ? 1.75 : 1);
-        const des = EN_DESIGNS[(i + level) % EN_DESIGNS.length];
-        const ex = n === 1 ? W / 2 : 64 + (W - 128) * (i / (n - 1));
-        const ey = SY - 46 - (i % 2) * 38;
-        g.en.push({
-            ax: ex, x: ex, y: ey, vx: 0, vy: 0,
-            hx: ex, hy: 45 + Math.random() * 60,
-            z: .25 + Math.random() * .55, hz: .18 + Math.random() * .72,
-            des, ty, isBoss, hp: baseHp, mhp: baseHp,
-            st: 0, atk: 0, nt: 45 + Math.random() * 85,
-            sp: 0, ang: 0, fy: 0, lp: 0, la: 0, mv: 0, cx: 0, cy: 0,
-            clash: 0, hintCd: 0,
-            tail: makeTail(isBoss ? 28 : 22, ex, ey + 18)
-        });
+        g.en.push(createEnemy(level, i, n, isBoss));
     }
     if (gameStarted && isBossLevel) {
         addFloatText(W / 2, 75, '👑 FASE DE CHEFÃO!', '#ffd60a', 15);
@@ -506,6 +510,11 @@ function openModal(mode) {
         ui.btnModalPrimary.textContent = `▶ Ir para Fase ${g.level + 1}`;
         ui.btnModalSecondary.classList.remove('hidden');
         ui.btnModalSecondary.textContent = '🔄 Repetir Fase';
+    } else if (g.infinite) {
+        ui.modalTitle.textContent = 'Fim do Modo Infinito';
+        ui.modalSub.textContent = `Você cortou ${g.cutsThisStage} pipas. Tente bater seu recorde!`;
+        if (g.newRecord) ui.modalBadge.classList.remove('hidden');
+        ui.btnModalPrimary.textContent = '♾️ Tentar novamente';
     } else {
         ui.modalTitle.textContent = 'Linha Cortada!';
         ui.modalSub.textContent = 'Um rival levou a melhor desta vez. Tente de novo!';
@@ -532,6 +541,16 @@ function recordScore() {
 function step() {
     if (paused) return;
     const p = g.p, mod = PIPAS[PMI], lin = LINHAS[LINHAI]; g.t++;
+    if (g.infinite && !g.over) {
+        const now = performance.now();
+        for (let i = g.pendingSpawns.length - 1; i >= 0; i--) {
+            const pending = g.pendingSpawns[i];
+            if (now < pending.at) continue;
+            g.en[pending.slot] = createEnemy(g.level, pending.slot, g.en.length, false, true);
+            addFloatText(g.en[pending.slot].ax, SY - 36, 'NOVA PIPA SUBINDO!', '#90e0ef', 11);
+            g.pendingSpawns.splice(i, 1);
+        }
+    }
     if (g.shake > 0) g.shake *= .85;
     if (g.comboTimer > 0) { g.comboTimer--; if (g.comboTimer === 0) g.combo = 0 }
 
@@ -728,7 +747,13 @@ function step() {
         e.vx = (e.vx + edx * spd * e.ty.k + g.wind * .06) * .91;
         e.vy = (e.vy + edy * spd * e.ty.k) * .91;
         e.x = cl(e.x + e.vx, 20, W - 20);
-        e.y = cl(e.y + e.vy, 25, SY - 20);
+        if (e.spawnIn > 0) {
+            e.spawnIn--;
+            e.y = Math.max(e.hy, e.y - 2.8);
+            e.vy = 0;
+        } else {
+            e.y = cl(e.y + e.vy, 25, SY - 20);
+        }
         e.sp = Math.hypot(e.vx, e.vy);
 
         const Eq = pr(e);
@@ -742,7 +767,7 @@ function step() {
         const pTipY = P.Y - Math.cos(p.ang + p.dbWhip) * 6 * P.s;
 
         for (const e of g.en) {
-            if (e.st !== 0) continue;
+            if (e.st !== 0 || e.spawnIn > 0) continue;
             const E = pr(e);
             const eTipX = E.X + Math.sin(e.ang) * 5 * E.s;
             const eTipY = E.Y - Math.cos(e.ang) * 5 * E.s;
@@ -773,6 +798,7 @@ function step() {
                     g.cutsThisStage++; saveData.totalCuts++;
                     addCoins(1);
                     addFloatText(E.X, E.Y - 34, '+1 🪙', '#ffd60a', 10);
+                    if (g.infinite) g.level = 1 + Math.floor(g.cutsThisStage / 5);
 
                     const mult = Math.min(g.combo, 4);
                     const styleBonus = (p.db > 0 ? 50 : 0) + (p.cz > 0 ? 40 : 0) + (e.isBoss ? 200 : 0);
@@ -786,6 +812,12 @@ function step() {
                     }
                     const tag = e.isBoss ? '👑 CHEFÃO CORTADO!' : g.combo > 1 ? `🔥 COMBO ${g.combo}x!` : p.db > 0 ? '⚡ NA DIBICADA!' : '✂️ VOOU!';
                     addFloatText(E.X, E.Y - 16, `${tag} +${pts}`, g.combo > 1 || e.isBoss ? '#ffd60a' : '#7CFC00', 12);
+                    if (g.infinite) {
+                        const slot = g.en.indexOf(e);
+                        e.st = 2;
+                        g.pendingSpawns.push({ slot, at: performance.now() + 20000 });
+                        addFloatText(E.X, E.Y - 48, 'NOVA PIPA EM 20s', '#90e0ef', 11);
+                    }
                     snd(880, .22, 'square', .05);
                 } else if (p.hp <= 0) {
                     g.over = 1; p.fall = 0; p.vy = -1.5; g.shake = 10;
@@ -801,7 +833,7 @@ function step() {
         }
 
         const allCut = g.en.every(e => e.st !== 0);
-        if (!g.over && allCut) {
+        if (!g.over && !g.infinite && allCut) {
             const anyAirborne = g.en.some(e => e.st === 1 && e.y < SY + 20);
             if (!anyAirborne || g.clearWait >= 75) {
                 g.over = 2;
@@ -1265,6 +1297,9 @@ function draw() {
 
     if (gameStarted) {
         const alive = g.en.filter(e => e.st === 0).length;
+        const nextSpawn = g.infinite && g.pendingSpawns.length
+            ? `Rivais: ${alive} · Nova em ${Math.ceil(Math.max(0, Math.min(...g.pendingSpawns.map(s => s.at)) - performance.now()) / 1000)}s`
+            : `Rivais: ${alive}`;
         const bdDis = p.en < 14 || !!g.over || paused;
         const cbDis = p.cd > 0 || !!g.over || paused;
         const cbTxt = p.cd > 0 ? Math.ceil(p.cd / 60) + 's' : 'CEROL';
@@ -1273,8 +1308,9 @@ function draw() {
         const wTxt = wAbs < .35 ? '💨 Calmo' : (g.wind > 0 ? '💨 → ' : '💨 ← ') + (wAbs > 1.05 ? 'Forte' : 'Médio');
 
         if (lastUi.sc !== g.score) { ui.sc.textContent = 'Pontos: ' + g.score; lastUi.sc = g.score }
-        if (lastUi.lv !== g.level) { ui.lv.textContent = 'Fase ' + g.level; lastUi.lv = g.level }
-        if (lastUi.en !== alive) { ui.en.textContent = 'Rivais: ' + alive; lastUi.en = alive }
+        const levelLabel = g.infinite ? `∞ Infinito · Nv ${g.level}` : 'Fase ' + g.level;
+        if (lastUi.lv !== levelLabel) { ui.lv.textContent = levelLabel; lastUi.lv = levelLabel }
+        if (lastUi.en !== nextSpawn) { ui.en.textContent = nextSpawn; lastUi.en = nextSpawn }
         if (lastUi.dist !== pDist) { ui.dist.textContent = 'Dist: ' + pDist + 'm'; lastUi.dist = pDist }
         if (lastUi.wind !== wTxt) { ui.wind.textContent = wTxt; lastUi.wind = wTxt }
         if (lastUi.bd !== bdDis) { ui.bd.disabled = bdDis; lastUi.bd = bdDis }
@@ -1426,23 +1462,31 @@ function togglePause() {
     if (!gameStarted || g.over) return;
     paused = !paused;
     if (paused) {
+        if (g.infinite) g.pauseAt = performance.now();
         pull = 0; rel = 0; mouse.downR = false;
         openModal('pause');
     } else {
+        if (g.infinite && g.pauseAt !== null) {
+            const pausedFor = performance.now() - g.pauseAt;
+            g.pendingSpawns.forEach(spawn => { spawn.at += pausedFor });
+            g.pauseAt = null;
+        }
         ui.modal.classList.add('hidden');
         modalShown = false;
     }
 }
 
 // NAVEGAÇÃO E MODAIS
-document.getElementById('btnStart').onclick = () => {
+function startGame(infinite = false) {
     gameStarted = true;
     ui.home.classList.add('hidden');
     ui.col.classList.add('hidden');
     ui.hud.classList.remove('hidden');
-    init(1, 0);
+    init(1, 0, infinite);
     snd(620, .1, 'triangle');
-};
+}
+document.getElementById('btnStart').onclick = () => startGame(false);
+document.getElementById('btnInfinite').onclick = () => startGame(true);
 document.getElementById('btnPause').onclick = togglePause;
 ui.btnSoundHud.onclick = toggleSound;
 ui.btnSoundHome.onclick = toggleSound;
@@ -1450,10 +1494,10 @@ ui.btnModalHome.onclick = goHome;
 ui.btnModalPrimary.onclick = () => {
     if (paused) { togglePause(); return }
     if (g.over === 2) init(g.level + 1, g.score);
-    else if (g.over === 1) init(1, 0);
+    else if (g.over === 1) init(1, 0, g.infinite);
 };
 ui.btnModalSecondary.onclick = () => {
-    if (paused) init(g.level, g.stageStartScore);
+    if (paused) init(g.level, g.stageStartScore, g.infinite);
     else if (g.over === 2) init(g.level, g.stageStartScore);
 };
 document.getElementById('btnOpenCol').onclick = () => {
