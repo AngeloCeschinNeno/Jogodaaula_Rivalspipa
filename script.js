@@ -25,6 +25,24 @@ const PIPAS = [
     { id: 7, n: 'Bandeira Imperial', desc: 'Cores do Brasil com corte potente e ótimo controle.', style: 'bandeira', c1: '#1b9e4b', c2: '#ffd60a', c3: '#1d4ed8', pw: 1.24, tk: 1.14, turn: .15, thrust: 8.2, tailLen: 27 }
 ];
 
+PIPAS.push(
+    { id: 8, n: 'Fênix Dourada', desc: 'Recompensa exclusiva: pipa lendária com cores de fogo.', style: 'star', c1: '#ff7b00', c2: '#ffd60a', c3: '#fff3c4', pw: 1.21, tk: 1.08, turn: .17, thrust: 8.1, tailLen: 28, price: 700 },
+    { id: 9, n: 'Tempestade Violeta', desc: 'Recompensa exclusiva: visual raro e controle preciso.', style: 'raia', c1: '#7209b7', c2: '#00f5d4', c3: '#f72585', pw: 1.25, tk: 1.1, turn: .18, thrust: 8.3, tailLen: 29, price: 1600 }
+);
+
+PIPAS.push(
+    { id: 10, n: 'Caveira Branca', desc: 'Estampa inspirada na pipa branca com caveira preta.', style: 'skull', c1: '#f7f7f2', c2: '#171717', c3: '#ffffff', pw: 1.18, tk: 1.08, turn: .16, thrust: 8.0, tailLen: 27, price: 900 },
+    { id: 11, n: 'Leque Arco-Íris', desc: 'Painéis coloridos abertos em leque.', style: 'fan', c1: '#ffd92f', c2: '#16c784', c3: '#ef3340', pw: 1.2, tk: 1.1, turn: .16, thrust: 8.1, tailLen: 28, price: 1300 },
+    { id: 12, n: 'Raio Azul', desc: 'Faixas azuis geométricas sobre fundo branco.', style: 'blueburst', c1: '#f8fbff', c2: '#0879d9', c3: '#0750a4', pw: 1.22, tk: 1.12, turn: .17, thrust: 8.2, tailLen: 28, price: 1900 }
+);
+
+PIPAS.push(
+    { id: 13, n: 'Losango Caveira', desc: 'Formato de losango com estampa de caveira.', style: 'skull', shape: 'diamond', c1: '#f7f7f2', c2: '#171717', c3: '#ffffff', pw: 1.25, tk: 1.16, turn: .16, thrust: 8.2, tailLen: 29 },
+    { id: 14, n: 'Losango Tricolor', desc: 'Formato de losango com painéis coloridos em leque.', style: 'fan', shape: 'diamond', c1: '#2dc653', c2: '#1769d2', c3: '#ffd92f', pw: 1.16, tk: 1.08, turn: .17, thrust: 7.9, tailLen: 27 },
+    { id: 15, n: 'Losango Azul Imperial', desc: 'Faixas azuis sobre fundo branco em formato de losango.', style: 'blueburst', shape: 'diamond', c1: '#f8fbff', c2: '#0879d9', c3: '#0750a4', pw: 1.2, tk: 1.12, turn: .16, thrust: 8.0, tailLen: 28 },
+    { id: 16, n: 'Losango Rubi', desc: 'Losango vermelho com detalhes dourados.', style: 'star', shape: 'diamond', c1: '#a4133c', c2: '#ffba08', c3: '#fff3c4', pw: 1.18, tk: 1.1, turn: .16, thrust: 8.0, tailLen: 27 }
+);
+
 // COLEÇÃO DE LINHAS
 const LINHAS = [
     { id: 0, n: 'Linha Branca Pura', desc: 'Linha tradicional leve e rápida.', color: '#ffffff', glow: null, cut: 1.0, res: 1.0, spd: 1.05 },
@@ -34,6 +52,11 @@ const LINHAS = [
     { id: 4, n: 'Linha Indonésia', desc: 'Máximo poder de corte em puxões rápidos.', color: '#ffbe0b', glow: 'rgba(255,190,11,.52)', cut: 1.55, res: 1.25, spd: 1.05 },
     { id: 5, n: 'Fio de Diamante', desc: 'Equilíbrio extremo entre corte, velocidade e força.', color: '#00f5d4', glow: 'rgba(0,245,212,.55)', cut: 1.5, res: 1.42, spd: 1.1 }
 ];
+
+LINHAS.push(
+    { id: 6, n: 'Fio Navalha Rubi', desc: 'Recompensa: corte forte e boa resistência.', color: '#ff3b5c', glow: 'rgba(255,59,92,.6)', cut: 1.7, res: 1.75, spd: 1.08, price: 1200 },
+    { id: 7, n: 'Cabo de Titânio', desc: 'Recompensa rara: muito corte e resistência máxima.', color: '#83f7ff', glow: 'rgba(131,247,255,.65)', cut: 2.15, res: 2.2, spd: 1.1, price: 2400 }
+);
 
 const EN_DESIGNS = [
     { style: 'star', c1: '#b82933', c2: '#1d63dc', c3: '#f8f9fa' },
@@ -51,12 +74,20 @@ const SKIES = [
     { name: '🌙 Noite', top: '#090d1a', bot: '#1c2b4d', sun: '#f4f6f0', sunY: 50, bldTint: .65, winLit: .9, bir: 'rgba(180,200,230,.5)' }
 ];
 
+SKIES.push(
+    { name: '🏖️ Praia', top: '#087eae', mid: '#68d4e8', bot: '#39bde0', sun: '#fff2b2', sunY: 66, bldTint: 0, winLit: 0, bir: 'rgba(255,255,255,.55)', map: 'beach' },
+    { name: '🏔️ Montanhas', top: '#20385d', mid: '#738fa3', bot: '#9ac4c7', sun: '#fff1c2', sunY: 72, bldTint: 0, winLit: 0, bir: 'rgba(255,255,255,.55)', map: 'mountains' }
+);
+
 const SAVE_KEY = 'rivials_pipas_save_v1';
-let saveData = { bestScore: 0, bestLevel: 1, totalCuts: 0, kiteIdx: 0, lineIdx: 0, skyIdx: 0, muted: false };
+let saveData = { bestScore: 0, bestLevel: 1, totalCuts: 0, kiteIdx: 0, lineIdx: 0, skyIdx: 0, muted: false, coins: 0, unlockedKites: [], unlockedLines: [] };
 try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) saveData = { ...saveData, ...JSON.parse(raw) };
 } catch (e) { }
+saveData.coins = Number.isFinite(Number(saveData.coins)) ? Math.max(0, Math.floor(Number(saveData.coins))) : 0;
+saveData.unlockedKites = Array.isArray(saveData.unlockedKites) ? saveData.unlockedKites : [];
+saveData.unlockedLines = Array.isArray(saveData.unlockedLines) ? saveData.unlockedLines : [];
 function persistSave() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)) } catch (e) { }
 }
@@ -89,6 +120,20 @@ const ui = {
 };
 let lastUi = {};
 
+function kiteUnlocked(item) {
+    return !item.price || saveData.unlockedKites.includes(item.id);
+}
+
+function lineUnlocked(item) {
+    return !item.price || saveData.unlockedLines.includes(item.id);
+}
+
+function addCoins(amount) {
+    saveData.coins += amount;
+    persistSave();
+    updateHomeStats();
+}
+
 // Redimensionamento responsivo preservando proporção sem distorcer as pipas
 function resizeCanvas() {
     const rect = cv.getBoundingClientRect();
@@ -116,6 +161,7 @@ for (let x = -320; x < W + 340;) {
 
 function drawBackground(minX, maxX, minY, maxY) {
     const sk = SKIES[SKYI];
+    const mapType = sk.map || 'city';
     const spanW = maxX - minX;
     const tVal = g ? g.t : 0;
     const windVal = g ? g.wind : 0;
@@ -146,13 +192,22 @@ function drawBackground(minX, maxX, minY, maxY) {
         }
     }
 
-    // Silhueta distante de morros no horizonte
-    ctx.fillStyle = SKYI === 0 ? 'rgba(34,88,162,.42)' : SKYI === 1 ? 'rgba(84,42,68,.55)' : 'rgba(14,22,42,.75)';
+    // Cada mapa tem sua própria linha de horizonte e paleta.
+    ctx.fillStyle = mapType === 'beach' ? '#3195a9' : mapType === 'mountains' ? '#526d78' : SKYI === 0 ? 'rgba(34,88,162,.42)' : SKYI === 1 ? 'rgba(84,42,68,.55)' : 'rgba(14,22,42,.75)';
     ctx.beginPath();
     ctx.moveTo(minX, SY + 34);
-    for (let hx = Math.floor(minX / 80) * 80; hx <= maxX + 80; hx += 80) {
-        const hy = SY - 14 - Math.sin(hx * .012) * 14 - Math.cos(hx * .027) * 9;
-        ctx.lineTo(hx, hy);
+    if (mapType === 'mountains') {
+        for (let hx = Math.floor(minX / 110) * 110; hx <= maxX + 110; hx += 110) {
+            ctx.lineTo(hx, SY - 24 - Math.abs(Math.sin(hx * .021)) * 68);
+            ctx.lineTo(hx + 55, SY - 8 - Math.abs(Math.cos(hx * .017)) * 32);
+        }
+    } else if (mapType === 'beach') {
+        ctx.lineTo(minX, SY + 4); ctx.lineTo(maxX, SY + 4);
+    } else {
+        for (let hx = Math.floor(minX / 80) * 80; hx <= maxX + 80; hx += 80) {
+            const hy = SY - 14 - Math.sin(hx * .012) * 14 - Math.cos(hx * .027) * 9;
+            ctx.lineTo(hx, hy);
+        }
     }
     ctx.lineTo(maxX, SY + 34);
     ctx.closePath();
@@ -160,6 +215,7 @@ function drawBackground(minX, maxX, minY, maxY) {
 
     for (let z = 0; z <= 1; z++) {
         for (const b of bld) {
+            if (mapType !== 'city') continue;
             if (b.z !== z || b.x + b.w < minX || b.x > maxX) continue;
             const base = SY + (z ? 32 : 10), top = base - b.h * (z ? 1.0 : .78);
             ctx.globalAlpha = z ? 1 : .78;
@@ -208,6 +264,25 @@ function drawBackground(minX, maxX, minY, maxY) {
 
     // Chão / rua distante no horizonte
     const streetY = SY + 32;
+    if (mapType === 'beach') {
+        ctx.fillStyle = '#25a8bd'; ctx.fillRect(minX, SY + 4, spanW, H - SY - 40);
+        ctx.strokeStyle = 'rgba(225,250,255,.5)'; ctx.lineWidth = 1;
+        for (let wy = SY + 18; wy < H - 40; wy += 24) {
+            ctx.beginPath();
+            for (let wx = minX; wx <= maxX; wx += 16) {
+                const waveY = wy + Math.sin(wx * .035 + tVal * .04 + wy) * 2;
+                if (wx === minX) ctx.moveTo(wx, waveY); else ctx.lineTo(wx, waveY);
+            }
+            ctx.stroke();
+        }
+    } else if (mapType === 'mountains') {
+        ctx.fillStyle = '#456c59'; ctx.fillRect(minX, SY + 32, spanW, H - SY - 68);
+        ctx.fillStyle = '#294a3d';
+        for (let tx = Math.floor(minX / 42) * 42; tx < maxX; tx += 42) {
+            const th = 18 + Math.abs(Math.sin(tx * .09)) * 28;
+            ctx.beginPath(); ctx.moveTo(tx, SY + 34); ctx.lineTo(tx + 13, SY + 34 - th); ctx.lineTo(tx + 26, SY + 34); ctx.fill();
+        }
+    } else {
     ctx.fillStyle = SKYI === 2 ? '#2e2821' : SKYI === 1 ? '#b09168' : '#c9b27c';
     ctx.fillRect(minX, streetY, spanW, maxY - streetY);
     ctx.fillStyle = SKYI === 2 ? '#221d17' : '#a88d58';
@@ -226,14 +301,15 @@ function drawBackground(minX, maxX, minY, maxY) {
     }
 
     // Laje e mureta em primeiro plano com textura sutil
+    }
     const lajeY = H - 36;
-    ctx.fillStyle = SKYI === 2 ? '#453429' : SKYI === 1 ? '#a9855a' : '#c2a670';
+    ctx.fillStyle = mapType === 'beach' ? '#e9c77c' : mapType === 'mountains' ? '#536950' : SKYI === 2 ? '#453429' : SKYI === 1 ? '#a9855a' : '#c2a670';
     ctx.fillRect(minX, lajeY, spanW, maxY - lajeY);
-    ctx.fillStyle = SKYI === 2 ? '#30231b' : '#8f7545';
+    ctx.fillStyle = mapType === 'beach' ? '#d7ad61' : mapType === 'mountains' ? '#3d5140' : SKYI === 2 ? '#30231b' : '#8f7545';
     ctx.fillRect(minX, lajeY, spanW, 5);
     ctx.fillStyle = SKYI === 2 ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.18)';
     ctx.fillRect(minX, lajeY + 5, spanW, 1.5);
-    ctx.strokeStyle = SKYI === 2 ? 'rgba(0,0,0,.25)' : 'rgba(80,60,30,.18)';
+    ctx.strokeStyle = mapType === 'beach' || mapType === 'mountains' ? 'rgba(0,0,0,.12)' : SKYI === 2 ? 'rgba(0,0,0,.25)' : 'rgba(80,60,30,.18)';
     ctx.lineWidth = 1;
     for (let bx = Math.floor(minX / 36) * 36; bx < maxX; bx += 36) {
         ctx.beginPath(); ctx.moveTo(bx, lajeY + 5); ctx.lineTo(bx, lajeY + 20); ctx.stroke();
@@ -273,10 +349,11 @@ function init(level, score) {
         const ty = TY[i % TY.length];
         const baseHp = (42 + level * 6) * ty.hp * (isBoss ? 1.75 : 1);
         const des = EN_DESIGNS[(i + level) % EN_DESIGNS.length];
-        const ex = ANC[i % ANC.length], ey = SY - 55;
+        const ex = n === 1 ? W / 2 : 64 + (W - 128) * (i / (n - 1));
+        const ey = SY - 46 - (i % 2) * 38;
         g.en.push({
             ax: ex, x: ex, y: ey, vx: 0, vy: 0,
-            hx: 60 + Math.random() * (W - 120), hy: 42 + Math.random() * 105,
+            hx: ex, hy: 45 + Math.random() * 60,
             z: .25 + Math.random() * .55, hz: .18 + Math.random() * .72,
             des, ty, isBoss, hp: baseHp, mhp: baseHp,
             st: 0, atk: 0, nt: 45 + Math.random() * 85,
@@ -441,6 +518,7 @@ function openModal(mode) {
   <div class="m-stat"><small>Recorde</small><b>${saveData.bestScore}</b></div>
   <div class="m-stat"><small>Cortadas</small><b>${g.cutsThisStage}</b></div>
   <div class="m-stat"><small>Aparos</small><b>${g.aparosThisStage}</b></div>
+  <div class="m-stat"><small>Moedas</small><b>${saveData.coins}</b></div>
  `;
 }
 
@@ -613,7 +691,7 @@ function step() {
         const targetZ = (e.atk > 0 && gameStarted && g.over !== 1) ? p.z : e.hz + Math.sin(g.t / 110 + e.hx) * .2;
         e.z = cl(e.z + (targetZ - e.z) * .022, 0, 1);
 
-        let tx = e.hx + Math.sin(g.t / 70 + e.hx) * 80, ty = e.hy + Math.cos(g.t / 90 + e.hx) * 30, spd = .32;
+        let tx = e.hx + Math.sin(g.t / 70 + e.hx) * 42, ty = e.hy + Math.cos(g.t / 90 + e.hx) * 22, spd = .32;
         if (e.atk > 0 && gameStarted && g.over !== 1) {
             e.atk--;
             tx = p.x + (p.x - e.x) * .4;
@@ -633,6 +711,15 @@ function step() {
             e.nt = Math.max(45, 90 + Math.random() * 130 - g.level * 5);
         }
 
+        for (const other of g.en) {
+            if (other === e || other.st !== 0) continue;
+            const sx = e.x - other.x, sy = e.y - other.y, distance = Math.hypot(sx, sy);
+            if (distance > 0 && distance < 92) {
+                const push = (92 - distance) * .9 / distance;
+                tx += sx * push;
+                ty += sy * push;
+            }
+        }
         const dx = tx - e.x, dy = ty - e.y;
         const desiredAng = Math.atan2(dx, -dy);
         e.ang = normAng(e.ang + normAng(desiredAng - e.ang) * .11 * e.ty.k);
@@ -684,6 +771,8 @@ function step() {
                     g.combo++; g.comboTimer = 240;
                     if (g.combo > g.maxCombo) g.maxCombo = g.combo;
                     g.cutsThisStage++; saveData.totalCuts++;
+                    addCoins(1);
+                    addFloatText(E.X, E.Y - 34, '+1 🪙', '#ffd60a', 10);
 
                     const mult = Math.min(g.combo, 4);
                     const styleBonus = (p.db > 0 ? 50 : 0) + (p.cz > 0 ? 40 : 0) + (e.isBoss ? 200 : 0);
@@ -716,6 +805,7 @@ function step() {
             const anyAirborne = g.en.some(e => e.st === 1 && e.y < SY + 20);
             if (!anyAirborne || g.clearWait >= 75) {
                 g.over = 2;
+                addCoins(4 + g.level);
                 recordScore();
                 playWinSound();
             } else {
@@ -770,7 +860,19 @@ function drawClassicTail(targetCtx, tail, s, tVal = 0, des = null) {
 function drawClassicKite(targetCtx, x, y, ang, des, s = 1, tail = null, tVal = 0, isBoss = false) {
     if (tail) drawClassicTail(targetCtx, tail, s, tVal, des);
 
-    const topL = [-19, -16], topR = [19, -16], sideR = [19, 2], bot = [0, 25], sideL = [-19, 2];
+    const isDiamond = des.shape === 'diamond';
+    const topL = isDiamond ? [0, -25] : [-19, -16];
+    const topR = isDiamond ? [19, 0] : [19, -16];
+    const sideR = isDiamond ? [0, 25] : [19, 2];
+    const bot = [0, 25];
+    const sideL = isDiamond ? [-19, 0] : [-19, 2];
+    const bodyPoints = isDiamond ? [[0, -25], [19, 0], [0, 25], [-19, 0]] : [topL, topR, sideR, bot, sideL];
+    const traceBody = () => {
+        targetCtx.beginPath();
+        targetCtx.moveTo(bodyPoints[0][0], bodyPoints[0][1]);
+        for (let i = 1; i < bodyPoints.length; i++) targetCtx.lineTo(bodyPoints[i][0], bodyPoints[i][1]);
+        targetCtx.closePath();
+    };
 
     targetCtx.save();
     targetCtx.translate(x, y);
@@ -794,24 +896,25 @@ function drawClassicKite(targetCtx, x, y, ang, des, s = 1, tail = null, tVal = 0
     targetCtx.strokeStyle = 'rgba(255,255,255,.75)';
     targetCtx.lineWidth = .85;
     targetCtx.beginPath();
-    targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(0, -25); targetCtx.lineTo(topR[0], topR[1]);
-    targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(0, -19); targetCtx.lineTo(topR[0], topR[1]);
+    if (isDiamond) {
+        targetCtx.moveTo(-19, 0); targetCtx.lineTo(0, -25); targetCtx.lineTo(19, 0);
+        targetCtx.moveTo(-19, 0); targetCtx.lineTo(0, 0); targetCtx.lineTo(19, 0);
+    } else {
+        targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(0, -25); targetCtx.lineTo(topR[0], topR[1]);
+        targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(0, -19); targetCtx.lineTo(topR[0], topR[1]);
+    }
     targetCtx.stroke();
 
     // Sombra sutil
     targetCtx.save();
     targetCtx.translate(5, 7);
     targetCtx.fillStyle = 'rgba(0,0,0,.15)';
-    targetCtx.beginPath();
-    targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(topR[0], topR[1]); targetCtx.lineTo(sideR[0], sideR[1]); targetCtx.lineTo(bot[0], bot[1]); targetCtx.lineTo(sideL[0], sideL[1]);
-    targetCtx.closePath(); targetCtx.fill();
+    traceBody(); targetCtx.fill();
     targetCtx.restore();
 
     // Clip no corpo da pipa
     targetCtx.save();
-    targetCtx.beginPath();
-    targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(topR[0], topR[1]); targetCtx.lineTo(sideR[0], sideR[1]); targetCtx.lineTo(bot[0], bot[1]); targetCtx.lineTo(sideL[0], sideL[1]);
-    targetCtx.closePath(); targetCtx.clip();
+    traceBody(); targetCtx.clip();
 
     targetCtx.fillStyle = des.c1;
     targetCtx.fillRect(-24, -22, 48, 52);
@@ -856,6 +959,33 @@ function drawClassicKite(targetCtx, x, y, ang, des, s = 1, tail = null, tVal = 0
         targetCtx.beginPath(); targetCtx.arc(0, 2, 6.5, 0, 7); targetCtx.fill();
         targetCtx.fillStyle = '#ffffff';
         targetCtx.fillRect(-6.5, 1, 13, 2);
+    } else if (des.style === 'skull') {
+        targetCtx.fillStyle = des.c2;
+        targetCtx.beginPath(); targetCtx.ellipse(0, -3, 10, 10.5, 0, 0, Math.PI * 2); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.roundRect(-7.5, 3, 15, 10, 2); targetCtx.fill();
+        targetCtx.fillStyle = des.c3;
+        targetCtx.beginPath(); targetCtx.ellipse(-4, -2, 2.6, 3.2, -.15, 0, Math.PI * 2); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.ellipse(4, -2, 2.6, 3.2, .15, 0, Math.PI * 2); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(0, 2); targetCtx.lineTo(-1.8, 5); targetCtx.lineTo(1.8, 5); targetCtx.closePath(); targetCtx.fill();
+        targetCtx.strokeStyle = des.c3; targetCtx.lineWidth = 1;
+        targetCtx.beginPath(); targetCtx.moveTo(-5, 8); targetCtx.lineTo(5, 8); targetCtx.moveTo(-2.5, 7); targetCtx.lineTo(-2.5, 12); targetCtx.moveTo(2.5, 7); targetCtx.lineTo(2.5, 12); targetCtx.stroke();
+    } else if (des.style === 'fan') {
+        const fanColors = [des.c1, des.c2, des.c3, '#ef3340'];
+        const fanTop = [-19, -9.5, 0, 9.5, 19];
+        for (let i = 0; i < 4; i++) {
+            targetCtx.fillStyle = fanColors[i];
+            targetCtx.beginPath(); targetCtx.moveTo(0, 24); targetCtx.lineTo(fanTop[i], -16); targetCtx.lineTo(fanTop[i + 1], -16); targetCtx.closePath(); targetCtx.fill();
+        }
+        targetCtx.strokeStyle = 'rgba(255,235,170,.9)'; targetCtx.lineWidth = .8;
+        targetCtx.beginPath();
+        for (let i = 1; i < 4; i++) { targetCtx.moveTo(0, 24); targetCtx.lineTo(fanTop[i], -16) }
+        targetCtx.stroke();
+    } else if (des.style === 'blueburst') {
+        targetCtx.fillStyle = des.c2;
+        targetCtx.beginPath(); targetCtx.moveTo(-20, -10); targetCtx.lineTo(2, -5); targetCtx.lineTo(18, -16); targetCtx.lineTo(8, -1); targetCtx.lineTo(-20, 2); targetCtx.closePath(); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(-20, 5); targetCtx.lineTo(0, 0); targetCtx.lineTo(12, -5); targetCtx.lineTo(2, 8); targetCtx.lineTo(-15, 22); targetCtx.closePath(); targetCtx.fill();
+        targetCtx.fillStyle = des.c3;
+        targetCtx.beginPath(); targetCtx.moveTo(-12, 24); targetCtx.lineTo(-2, 5); targetCtx.lineTo(3, 3); targetCtx.lineTo(1, 24); targetCtx.closePath(); targetCtx.fill();
     } else {
         targetCtx.fillStyle = des.c2;
         targetCtx.beginPath(); targetCtx.moveTo(-20, -16); targetCtx.lineTo(20, -16); targetCtx.lineTo(20, -7); targetCtx.lineTo(-20, -3); targetCtx.closePath(); targetCtx.fill();
@@ -877,9 +1007,7 @@ function drawClassicKite(targetCtx, x, y, ang, des, s = 1, tail = null, tVal = 0
 
     targetCtx.strokeStyle = isBoss ? '#ffd60a' : 'rgba(20,20,25,.7)';
     targetCtx.lineWidth = isBoss ? 1.6 : 1;
-    targetCtx.beginPath();
-    targetCtx.moveTo(topL[0], topL[1]); targetCtx.lineTo(topR[0], topR[1]); targetCtx.lineTo(sideR[0], sideR[1]); targetCtx.lineTo(bot[0], bot[1]); targetCtx.lineTo(sideL[0], sideL[1]);
-    targetCtx.closePath(); targetCtx.stroke();
+    traceBody(); targetCtx.stroke();
 
     targetCtx.restore();
 }
@@ -1161,6 +1289,9 @@ function updateHomeStats() {
     ui.statBest.textContent = saveData.bestScore;
     ui.statCuts.textContent = saveData.totalCuts;
     ui.statLv.textContent = saveData.bestLevel;
+    document.getElementById('statCoins').textContent = saveData.coins;
+    const collectionCoins = document.getElementById('collectionCoins');
+    if (collectionCoins) collectionCoins.textContent = saveData.coins;
 }
 
 function updateSoundIcons() {
@@ -1185,7 +1316,7 @@ function renderHomePreview() {
     drawClassicKite(hctx, 38, 34, -.25, PIPAS[PMI], 1.05, fakeTail, 0, false);
     document.getElementById('prevKiteName').textContent = PIPAS[PMI].n;
     document.getElementById('prevLineName').textContent = LINHAS[LINHAI].n;
-    document.getElementById('bsHome').textContent = SKIES[SKYI].name.replace(' ', ' Cenário: ');
+    document.getElementById('bsHome').textContent = 'Cenário: ' + SKIES[SKYI].name;
     updateHomeStats();
     updateSoundIcons();
 }
@@ -1194,6 +1325,7 @@ function renderHomePreview() {
 function renderCollection() {
     const grid = document.getElementById('colGrid');
     grid.innerHTML = '';
+    document.getElementById('collectionCoins').textContent = saveData.coins;
     document.getElementById('tabPipas').textContent = `🪁 Pipas (${PIPAS.length})`;
     document.getElementById('tabLinhas').textContent = `🧵 Linhas (${LINHAS.length})`;
     document.getElementById('tabPipas').classList.toggle('active', activeTab === 'pipas');
@@ -1202,9 +1334,10 @@ function renderCollection() {
     if (activeTab === 'pipas') {
         PIPAS.forEach((item, idx) => {
             const card = document.createElement('div');
-            card.className = 'card' + (PMI === idx ? ' selected' : '');
+            const unlocked = kiteUnlocked(item);
+            card.className = 'card' + (PMI === idx ? ' selected' : '') + (!unlocked ? ' locked' : '');
             card.innerHTML = `
-    ${PMI === idx ? '<div class="badge">EM USO</div>' : ''}
+    ${!unlocked ? `<div class="badge">🪙 ${item.price}</div>` : PMI === idx ? '<div class="badge">EM USO</div>' : ''}
     <canvas width="84" height="84"></canvas>
     <div class="card-name">${item.n}</div>
     <div class="card-desc">${item.desc}</div>
@@ -1215,6 +1348,17 @@ function renderCollection() {
             const miniTail = [{ x: 42, y: 62 }, { x: 40, y: 68 }, { x: 37, y: 74 }, { x: 34, y: 80 }];
             drawClassicKite(cx, 42, 38, -.22, item, 1.15, miniTail, 0, false);
             card.onclick = () => {
+                if (!kiteUnlocked(item)) {
+                    if (saveData.coins < item.price) {
+                        card.querySelector('.badge').textContent = `Faltam ${item.price - saveData.coins} moedas`;
+                        snd(180, .12, 'sawtooth');
+                        return;
+                    }
+                    saveData.coins -= item.price;
+                    saveData.unlockedKites.push(item.id);
+                    persistSave();
+                    updateHomeStats();
+                }
                 PMI = idx; saveData.kiteIdx = idx; persistSave();
                 if (g && g.p) { const q = pr(g.p); g.p.tail = makeTail(PIPAS[PMI].tailLen, q.X, q.Y + 20 * q.s) }
                 snd(460, .07, 'sine');
@@ -1226,9 +1370,10 @@ function renderCollection() {
     } else {
         LINHAS.forEach((item, idx) => {
             const card = document.createElement('div');
-            card.className = 'card' + (LINHAI === idx ? ' selected' : '');
+            const unlocked = lineUnlocked(item);
+            card.className = 'card' + (LINHAI === idx ? ' selected' : '') + (!unlocked ? ' locked' : '');
             card.innerHTML = `
-    ${LINHAI === idx ? '<div class="badge">EM USO</div>' : ''}
+    ${!unlocked ? `<div class="badge">🪙 ${item.price}</div>` : LINHAI === idx ? '<div class="badge">EM USO</div>' : ''}
     <canvas width="84" height="84"></canvas>
     <div class="card-name">${item.n}</div>
     <div class="card-desc">${item.desc}</div>
@@ -1246,6 +1391,17 @@ function renderCollection() {
             cx.fillStyle = item.color; cx.fillRect(26.5, 49, 31, 10);
             cx.fillStyle = '#f8fafc'; cx.fillRect(26.5, 31, 31, 4); cx.fillRect(26.5, 69, 31, 4);
             card.onclick = () => {
+                if (!lineUnlocked(item)) {
+                    if (saveData.coins < item.price) {
+                        card.querySelector('.badge').textContent = `Faltam ${item.price - saveData.coins} moedas`;
+                        snd(180, .12, 'sawtooth');
+                        return;
+                    }
+                    saveData.coins -= item.price;
+                    saveData.unlockedLines.push(item.id);
+                    persistSave();
+                    updateHomeStats();
+                }
                 LINHAI = idx; saveData.lineIdx = idx; persistSave();
                 snd(520, .07, 'sine');
                 renderCollection();
@@ -1315,7 +1471,7 @@ document.getElementById('tabLinhas').onclick = () => { activeTab = 'linhas'; ren
 document.getElementById('bsHome').onclick = () => {
     SKYI = (SKYI + 1) % SKIES.length;
     saveData.skyIdx = SKYI; persistSave();
-    document.getElementById('bsHome').textContent = SKIES[SKYI].name.replace(' ', ' Cenário: ');
+    document.getElementById('bsHome').textContent = 'Cenário: ' + SKIES[SKYI].name;
     snd(480, .07, 'sine');
 };
 

@@ -37,8 +37,10 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 #colScreen{background:rgba(10,20,40,.92);backdrop-filter:blur(8px);color:#fff;justify-content:flex-start;overflow-y:auto;padding-top:max(16px,env(safe-area-inset-top))}
 .col-header{width:100%;max-width:760px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .col-header h2{margin:0;font-size:22px;color:#ffd60a}
+.coin-wallet{margin-left:auto;margin-right:10px;padding:8px 12px;border-radius:999px;background:rgba(255,214,10,.16);border:1px solid rgba(255,214,10,.45);color:#ffd60a;font-weight:900;white-space:nowrap}
 .btn-back{background:#e63946;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #9b1d26}
 .tabs{display:flex;gap:8px;width:100%;max-width:760px;margin-bottom:14px}
+.collection-hint{width:100%;max-width:760px;margin:-4px 0 12px;color:#cbd5e1;text-align:center;font-size:12px}
 .tab{flex:1;padding:12px;border-radius:12px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .tab.active{background:#ff7a1a;border-color:#ffd60a;color:#fff}
 
@@ -46,6 +48,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 .card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:transform .1s,border-color .15s,background .15s;position:relative}
 .card:active{transform:scale(.97)}
 .card.selected{border-color:#ffd60a;background:rgba(255,214,10,.16);box-shadow:0 0 16px rgba(255,214,10,.3)}
+.card.locked{border-color:rgba(255,214,10,.38);background:rgba(255,214,10,.06)}
 .card .badge{position:absolute;top:8px;right:8px;background:#ffd60a;color:#111;font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px}
 .card canvas{width:84px;height:84px;margin-bottom:6px;background:rgba(0,114,229,.35);border-radius:10px}
 .card-name{font-weight:800;font-size:15px;margin-bottom:4px;color:#fff}
